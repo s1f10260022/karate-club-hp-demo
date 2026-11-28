@@ -1019,6 +1019,52 @@
         justify-content: center;
       }
     }
+
+    /* =========================================
+       【追加】PV MOVIE（プロモーション動画・レスポンシブ埋め込み）
+    ========================================= */
+    .pv-wrapper {
+      max-width: 1040px;
+    }
+
+    .pv-video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #111111;
+      overflow: hidden;
+      border-left: 4px solid var(--theme-color);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      transition: border-color 0.7s ease;
+    }
+
+    .pv-video-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .pv-caption {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 640px) {
+      .pv-video-box {
+        border-left-width: 3px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      }
+      .pv-caption {
+        margin-top: 10px;
+        font-size: 0.82rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1129,6 +1175,30 @@
 
   <!-- メインコンテンツ -->
   <main>
+    <!-- 【追加】PV MOVIE（プロモーション動画） -->
+    <section class="section-wrap" id="pv">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-big-title display-font">PV Movie</h2>
+          <p class="section-jp-note">プロモーション動画（ページ内でそのまま再生できます）</p>
+        </div>
+      </div>
+
+      <div class="pv-wrapper">
+        <div class="pv-video-box">
+          <iframe
+            src="https://www.youtube.com/embed/zrv_U2SNAGo?playsinline=1&rel=0"
+            title="東洋大学二部体育会空手道部 プロモーション動画"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <p class="pv-caption">※部員のプレーや円陣の様子をまとめたプロモーション動画です（現在は仮動画を掲載しています）。</p>
+      </div>
+    </section>
+
     <!-- GALLERY -->
     <section class="section-wrap" id="gallery">
       <div class="section-header-row">
@@ -1231,7 +1301,7 @@
                 ８月:糸東会全国大会 <br>
                 １０月:全日本二部学生空手道選手権大会団体戦 <br>
                 １１月:文京区民大会・糸東会関東大会<br>
-                １２月:納会　昇級昇段審査・稽古納め
+                １２月:納会 昇級昇段審査・稽古納め
               </dd>
             </div>
           </dl>
@@ -1254,17 +1324,17 @@
             <span>指導員写真枠（任意）</span>
           </div>
           <span class="instructor-role">役職名:師範</span>
-          <h3 class="instructor-name">北原　三造</h3>
-          <p class="instructor-meta">全日本空手道連盟　公認5段　錬士<br>
+          <h3 class="instructor-name">北原 三造</h3>
+          <p class="instructor-meta">全日本空手道連盟 公認5段 錬士<br>
             三級資格審査員<br>
-            全日本空手道連盟糸東会　六段、錬士<br>
+            全日本空手道連盟糸東会 六段、錬士<br>
             師範<br>
             三級資格審査員A<br>
-            日本スポーツ協会　コーチ3<br>
+            日本スポーツ協会 コーチ3<br>
             全国組手審判員<br>
             地区形審判員<br>
-            一般社団法人　全日本空手道連盟糸東会　理事長<br>
-            文京区空手道連盟　会長<br>
+            一般社団法人 全日本空手道連盟糸東会 理事長<br>
+            文京区空手道連盟 会長<br>
           </p>
           <p class="instructor-desc">
           
@@ -1276,11 +1346,11 @@
             <span>指導員写真枠（任意）</span>
           </div>
           <span class="instructor-role">役職名:監督</span>
-          <h3 class="instructor-name">篠田　善雄</h3>
+          <h3 class="instructor-name">篠田 善雄</h3>
           <p class="instructor-meta">
-            全日本空手道連盟　公認六段<br>
-            全日本空手道連盟糸東会　五段、師範<br>
-            日本スポーツ協会　コーチ3<br>
+            全日本空手道連盟 公認六段<br>
+            全日本空手道連盟糸東会 五段、師範<br>
+            日本スポーツ協会 コーチ3<br>
             全国組手審判員<br>
             地区形審判員<br>
             東京都糸東会理事長<br>
@@ -1296,11 +1366,11 @@
             <span>指導員写真枠（任意）</span>
           </div>
           <span class="instructor-role">役職名:コーチ</span>
-          <h3 class="instructor-name">髙井　正頼</h3>
+          <h3 class="instructor-name">髙井 正頼</h3>
           <p class="instructor-meta">
-            全日本空手道連盟　公認六段<br>
-            全日本空手道連盟糸東会　五段、師範<br>
-            日本スポーツ協会　コーチ3<br>
+            全日本空手道連盟 公認六段<br>
+            全日本空手道連盟糸東会 五段、師範<br>
+            日本スポーツ協会 コーチ3<br>
             全国組手審判員<br>
             地区形審判員<br>
             上級救命技能認定修了者<br><br>⁡<br>⁡<br>⁡
