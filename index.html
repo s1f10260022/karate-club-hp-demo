@@ -736,6 +736,16 @@
       flex-shrink: 0;
     }
 
+    .outline-inline-link {
+      display: inline-block;
+      margin-left: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--theme-color);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     @media (max-width: 820px) {
       .about-grid { grid-template-columns: 1fr; gap: 24px; }
       .outline-row { flex-direction: column; gap: 4px; }
@@ -870,8 +880,15 @@
       color: var(--ink-muted);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 12px;
+    }
+
+    .footer-credit {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
     }
 
     @media (max-width: 860px) {
@@ -1096,6 +1113,7 @@
     <ul class="mobile-nav-links display-font">
       <li><a href="#gallery">Activity <span>活動記録</span></a></li>
       <li><a href="#about">About <span>部活紹介</span></a></li>
+      <li><a href="philosophy.html">Philosophy <span>糸東流の理念</span></a></li>
       <li><a href="#outline">Schedule <span>練習日・概要</span></a></li>
       <li><a href="#instructors">Instructors <span>指導員紹介</span></a></li>
       <li><a href="#faq">Q&amp;A <span>よくある質問</span></a></li>
@@ -1118,6 +1136,7 @@
       <ul class="hero-menu-list display-font">
         <li><a href="#gallery">Activity <span class="jp-sub">活動記録</span></a></li>
         <li><a href="#about">About <span class="jp-sub">部活紹介</span></a></li>
+        <li><a href="philosophy.html">Philosophy <span class="jp-sub">糸東流の理念</span></a></li>
         <li><a href="#outline">Schedule <span class="jp-sub">練習日・概要</span></a></li>
         <li><a href="#instructors">Instructors <span class="jp-sub">指導員紹介</span></a></li>
         <li><a href="#faq">Q&amp;A <span class="jp-sub">よくある質問</span></a></li>
@@ -1278,7 +1297,7 @@
             </div>
             <div class="outline-row">
               <dt>流派・OB会</dt>
-              <dd>糸東流 ／ OBOG会「洋空会」</dd>
+              <dd>糸東流 ／ OBOG会「洋空会」<a href="philosophy.html" class="outline-inline-link">糸東流の理念について →</a></dd>
             </div>
             <div class="outline-row">
               <dt>活動場所</dt>
@@ -1557,6 +1576,7 @@
   <footer>
     <span>TOYO UNIVERSITY KARATE CLUB</span>
     <span>&copy; 東洋大学二部体育会空手道部 All Rights Reserved.</span>
+    <span class="footer-credit">Site Design &amp; Development by [長嶺有真]</span>
   </footer>
 
   <!-- スマホ下部追従CTAバー -->
