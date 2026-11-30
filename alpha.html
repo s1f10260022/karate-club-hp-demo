@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>東洋大学二部体育会空手道部 | TOYO UNIV. KARATE CLUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@700&family=Syne:wght@800&display=swap" rel="stylesheet">
+  <style>
+    
+    .faq-list {
+      border-top: 1px solid #e4e4e7;
+      max-width: 900px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #e4e4e7;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 24px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .faq-question:hover {
+      color: var(--theme-color);
+    }
+
+    .faq-q-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .faq-q-mark {
+      font-family: 'Syne', 'Oswald', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--theme-color);
+      transition: color 0.7s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-icon {
+      position: relative;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      content: "";
+      position: absolute;
+      background-color: var(--ink-dark);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-icon::before {
+      top: 9px;
+      left: 2px;
+      width: 16px;
+      height: 2px;
+    }
+
+    .faq-icon::after {
+      top: 2px;
+      left: 9px;
+      width: 2px;
+      height: 16px;
+    }
+
+    .faq-item.is-open .faq-icon::after {
+      transform: rotate(90deg);
+    }
+
+/* スムーズ開閉アニメーション */
+    .faq-answer-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item.is-open .faq-answer-wrap {
+      grid-template-rows: 1fr;
+  }
+
+    .faq-answer-inner {
+    overflow: hidden;
+    }
+
+    .faq-answer-text {
+      padding: 0 8px 24px 38px;
+      font-size: 0.95rem;
+      color: #3f3f46;
+      line-height: 1.8;
+    }
+  
+    @media (max-width: 640px) {
+      .faq-question {
+        font-size: 0.98rem;
+        padding: 20px 4px;
+      }
+      .faq-answer-text {
+        padding: 0 4px 20px 30px;
+        font-size: 0.92rem;
+      }
+    }
+    
+    :root {
+      --theme-color: #0f2350; /* 鉄紺 */
+      --ink-dark: #141416;
+      --ink-muted: #686870;
+      --bg-light: #ffffff;
+      --bg-subtle: #f6f6f8;
+      --border-light: #e4e4e9;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--ink-dark);
+      background-color: var(--bg-light);
+      line-height: 1.8;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 60px;
+    }
+
+    @media (min-width: 861px) {
+      body { padding-bottom: 0; }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .display-font {
+      font-family: 'Syne', 'Oswald', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .en-font {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================
+       ローディング画面（高速・洗練版）
+    ========================================= */
+    .loader-screen {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8vw;
+      transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .loader-screen.is-done {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    .loader-brand {
+      font-size: clamp(1.8rem, 4.5vw, 3.8rem);
+      font-weight: 800;
+      color: var(--theme-color);
+    }
+
+    .loader-count {
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--theme-color);
+    }
+
+    /* =========================================
+       PC左端レール & スマホ上部ヘッダー
+    ========================================= */
+    .side-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 46px;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid var(--border-light);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+    }
+
+    .side-rail-top {
+      writing-mode: vertical-rl;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+    }
+
+    .side-rail-menu {
+      writing-mode: vertical-rl;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+
+    /* スマホ専用ヘッダー */
+    .mobile-header {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .side-rail { display: none; }
+      .mobile-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 58px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-light);
+        z-index: 1100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+      }
+      .mobile-logo {
+        font-weight: 900;
+        font-size: 0.85rem;
+        color: var(--theme-color);
+        transition: color 0.5s ease;
+      }
+      .mobile-menu-btn {
+        width: 44px;
+        height: 44px;
+        background: var(--theme-color);
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        cursor: pointer;
+        transition: background-color 0.5s ease;
+      }
+      .mobile-menu-btn span {
+        width: 18px;
+        height: 2px;
+        background: #fff;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+      }
+      .mobile-menu-btn[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+      }
+      .mobile-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .mobile-menu-btn[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+    }
+
+    /* スマホ全画面ナビ */
+    .mobile-nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--theme-color);
+      color: #ffffff;
+      z-index: 1050;
+      padding: 84px 28px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease, background-color 0.5s ease;
+    }
+
+    .mobile-nav-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-nav-links {
+      list-style: none;
+    }
+
+    .mobile-nav-links li {
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .mobile-nav-links a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 16px 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .mobile-nav-links a span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    /* =========================================
+       ファーストビュー：PC2分割 / スマホ最適化フルスクリーン
+    ========================================= */
+    .split-hero {
+      position: relative;
+      margin-left: 46px;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 42% 58%;
+      overflow: hidden;
+    }
+
+    .hero-left-panel {
+      background-color: var(--theme-color);
+      color: #ffffff;
+      padding: 44px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background-color 0.7s ease;
+      z-index: 10;
+    }
+
+    .mega-logo {
+      font-size: clamp(2.5rem, 5vw, 4.6rem);
+      font-weight: 800;
+      line-height: 0.96;
+      color: #ffffff;
+    }
+
+    .brand-tagline {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    .hero-menu-list {
+      list-style: none;
+      margin: 28px 0;
+    }
+
+    .hero-menu-list li {
+      margin-bottom: 10px;
+    }
+
+    .hero-menu-list a {
+      font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .hero-menu-list a:hover {
+      transform: translateX(8px);
+      opacity: 0.85;
+    }
+
+    .hero-menu-list a .jp-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    .hero-topics {
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      padding-top: 16px;
+    }
+
+    .topics-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-bottom: 4px;
+    }
+
+    .topics-link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* 右側スライドエリア */
+    .hero-right-visual {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background: #111;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .slide-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: translateY(100%);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+
+    .slide-frame.is-active {
+      transform: translateY(0);
+      z-index: 3;
+    }
+
+    .slide-frame.is-prev {
+      transform: translateY(-20%);
+      z-index: 2;
+    }
+
+    .slide-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+.slide-overlay-caption {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 72px;
+  /* 半透明の白 ＋ すりガラスぼかし */
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink-dark);
+  padding: 16px 20px;
+  border-left: 4px solid var(--theme-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: border-color 0.7s ease;
+}
+
+.slide-overlay-caption h2 {
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-weight: 900;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.slide-overlay-caption p {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #27272a; /* 半透明でも文字がぼやけないよう少し濃いグレーに */
+}
+
+/* スマホ表示時はさらにコンパクトにして写真を広く見せる */
+@media (max-width: 860px) {
+  .slide-overlay-caption {
+    bottom: 12px;
+    left: 12px;
+    right: 54px;
+    padding: 10px 14px;
+  }
+  .slide-overlay-caption h2 {
+    font-size: 0.98rem;
+    margin-bottom: 2px;
+  }
+  .slide-overlay-caption p {
+    font-size: 0.75rem;
+  }
+}
+
+    /* タップしやすい大きさ（44px領域）を確保したドットナビ */
+    .slide-dots {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 8px 4px;
+      border-radius: 24px;
+    }
+
+    .slide-dot {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-dot::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .slide-dot.is-active::after {
+      background: #ffffff;
+      transform: scale(1.25);
+    }
+
+    /* スマホレイアウト（写真を主役にし、縦長押し出しを解消） */
+    @media (max-width: 860px) {
+      .split-hero {
+        margin-left: 0;
+        padding-top: 58px;
+        grid-template-columns: 1fr;
+        min-height: calc(100svh - 60px);
+      }
+      .hero-left-panel {
+        order: 2;
+        padding: 24px 20px;
+      }
+      .hero-menu-list {
+        display: none; /* スマホはハンバーガーメニューに集約 */
+      }
+      .mega-logo {
+        font-size: 2.1rem;
+      }
+      .hero-right-visual {
+        order: 1;
+        height: 54svh;
+      }
+      .slide-overlay-caption {
+        bottom: 16px;
+        left: 16px;
+        right: 60px;
+        padding: 14px 16px;
+      }
+    }
+
+    /* =========================================
+       メインコンテンツ共通
+    ========================================= */
+    main {
+      margin-left: 46px;
+    }
+
+    @media (max-width: 860px) {
+      main { margin-left: 0; }
+    }
+
+    .section-wrap {
+      padding: 96px 6vw;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+
+    .section-big-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink-dark);
+    }
+
+    .section-jp-note {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    /* =========================================
+       GALLERY（横スクロールギャラリー）
+    ========================================= */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-tab {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      min-height: 44px;
+      color: var(--ink-muted);
+      border-bottom: 2px solid transparent;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .filter-tab.is-active {
+      color: var(--ink-dark);
+      border-bottom-color: var(--theme-color);
+    }
+
+    .horizontal-gallery {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      padding-bottom: 20px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .horizontal-gallery::-webkit-scrollbar { height: 5px; }
+    .horizontal-gallery::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+
+    .gallery-card {
+      flex: 0 0 290px;
+      scroll-snap-align: start;
+      background: #ffffff;
+    }
+
+    .gallery-thumb {
+      width: 100%;
+      height: 340px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      margin-bottom: 14px;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-card:hover .gallery-thumb img {
+      transform: scale(1.04);
+    }
+
+    .gallery-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--theme-color);
+      display: block;
+      margin-bottom: 4px;
+      transition: color 0.7s ease;
+    }
+
+    .gallery-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    /* =========================================
+       ABOUT & OUTLINE
+    ========================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-catch {
+      font-size: clamp(1.8rem, 3.36vw, 2.64rem);
+      font-weight: 900;
+      line-height: 1.5;
+      color: var(--theme-color);
+      transition: color 0.7s ease;
+    }
+
+    .about-text p {
+      margin-bottom: 18px;
+      color: #3f3f46;
+    }
+
+    .outline-list {
+      margin-top: 28px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .outline-row {
+      display: flex;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.95rem;
+      gap: 16px;
+    }
+
+    .outline-row dt {
+      width: 140px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .outline-inline-link {
+      display: inline-block;
+      margin-left: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--theme-color);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 820px) {
+      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+      .outline-row { flex-direction: column; gap: 4px; }
+    }
+
+    /* =========================================
+       INSTRUCTORS（指導員紹介：洗練されたエディトリアル風）
+    ========================================= */
+    .instructors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+
+    .instructor-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .instructor-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #ececf0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .instructor-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .instructor-role {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--theme-color);
+      padding: 2px 10px;
+      margin-bottom: 10px;
+      transition: background-color 0.7s ease;
+    }
+
+    .instructor-name {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .instructor-meta {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .instructor-desc {
+      font-size: 0.92rem;
+      color: #3f3f46;
+    }
+
+    @media (max-width: 860px) {
+      .instructors-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    /* =========================================
+       CONTACT & スマホ追従バー
+    ========================================= */
+    .contact-banner {
+      background: var(--theme-color);
+      color: #ffffff;
+      padding: 56px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 28px;
+      transition: background-color 0.7s ease;
+    }
+
+    .contact-banner h2 {
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .contact-banner p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .contact-btn-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--ink-dark);
+      padding: 15px 28px;
+      min-height: 48px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-light:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    footer {
+      margin-left: 46px;
+      padding: 36px 6vw;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-credit {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 860px) {
+      footer { margin-left: 0; }
+    }
+
+    /* スマホ下部追従CTA */
+    .mobile-sticky-cta {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .mobile-sticky-cta {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        background: var(--theme-color);
+        color: #ffffff;
+        z-index: 1040;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        transition: background-color 0.7s ease;
+        border-top: 1px solid rgba(255,255,255,0.25);
+      }
+      .mobile-sticky-cta a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+      .mobile-sticky-cta a:first-child {
+        border-right: 1px solid rgba(255,255,255,0.25);
+      }
+    }
+
+    /* =========================================
+       【追加】NEWS & TOPICS（参考画像スタイル・最大4件表示）
+    ========================================= */
+    .news-home-list {
+      border-top: 1px solid var(--border-light);
+      max-width: 1040px;
+    }
+
+    .news-home-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 12px;
+      border-bottom: 1px solid var(--border-light);
+      text-decoration: none;
+      color: var(--ink-dark);
+      transition: background-color 0.25s ease, padding-left 0.25s ease;
+    }
+
+    .news-home-row:hover {
+      background-color: var(--bg-subtle);
+      padding-left: 18px;
+    }
+
+    .news-home-date {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      min-width: 96px;
+      flex-shrink: 0;
+    }
+
+    .news-home-badge {
+      background-color: #e4e4e7;
+      color: var(--ink-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 4px;
+      min-width: 94px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .news-home-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.55;
+      flex-grow: 1;
+    }
+
+    .news-home-arrow {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .news-home-row:hover .news-home-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .news-home-more {
+      max-width: 1040px;
+      margin-top: 32px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .news-home-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 28px;
+      border: 1.5px solid var(--ink-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .news-home-more-btn:hover {
+      background-color: var(--ink-dark);
+      color: #ffffff;
+    }
+
+    @media (max-width: 680px) {
+      .news-home-row {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        padding: 18px 6px;
+      }
+      .news-home-title {
+        width: calc(100% - 28px);
+        order: 3;
+        font-size: 0.94rem;
+      }
+      .news-home-arrow {
+        order: 4;
+      }
+      .news-home-more {
+        justify-content: stretch;
+      }
+      .news-home-more-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* =========================================
+       【追加】PV MOVIE（プロモーション動画・レスポンシブ埋め込み）
+    ========================================= */
+    .pv-wrapper {
+      max-width: 1040px;
+    }
+
+    .pv-video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #111111;
+      overflow: hidden;
+      border-left: 4px solid var(--theme-color);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      transition: border-color 0.7s ease;
+    }
+
+    .pv-video-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .pv-caption {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 640px) {
+      .pv-video-box {
+        border-left-width: 3px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      }
+      .pv-caption {
+        margin-top: 10px;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ローディングスクリーン -->
+  <div class="loader-screen" id="loaderScreen">
+    <div class="loader-brand display-font">TOYO KARATE</div>
+    <span class="loader-count display-font" id="loaderCount">0</span>
+  </div>
+
+  <!-- PC左サイドレール -->
+  <aside class="side-rail">
+    <span class="side-rail-top en-font">TOYO UNIV. KARATE CLUB</span>
+    <a href="#top" class="side-rail-menu en-font">TOP</a>
+  </aside>
+
+  <!-- スマホ専用ヘッダー -->
+  <header class="mobile-header">
+    <a href="#top" class="mobile-logo">東洋大学二部体育会空手道部</a>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileNavOverlay" aria-label="メニューを開く">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- スマホ全画面ナビ -->
+  <nav class="mobile-nav-overlay" id="mobileNavOverlay" aria-hidden="true">
+    <ul class="mobile-nav-links display-font">
+      <li><a href="#gallery">Activity <span>活動記録</span></a></li>
+      <li><a href="#about">About <span>部活紹介</span></a></li>
+      <li><a href="philosophy.html">Philosophy <span>糸東流の理念</span></a></li>
+      <li><a href="#outline">Schedule <span>練習日・概要</span></a></li>
+      <li><a href="#instructors">Instructors <span>指導員紹介</span></a></li>
+      <li><a href="#faq">Q&amp;A <span>よくある質問</span></a></li>
+      <li><a href="#news">News <span>お知らせ・大会結果</span></a></li>
+      <li><a href="#contact">Contact <span>見学・連絡先</span></a></li>
+    </ul>
+    <div class="contact-btn-row">
+      <a href="https://www.instagram.com/toyo2karatedo/" target="_blank" rel="noopener" class="btn-light" style="width:100%;">Instagram (@toyo2karatedo)</a>
+    </div>
+  </nav>
+
+  <!-- ファーストビュー -->
+  <section class="split-hero" id="top">
+    <div class="hero-left-panel" id="heroLeftPanel">
+      <div>
+        <h1 class="mega-logo display-font">TOYO KARATE</h1>
+        <p class="brand-tagline">東洋大学二部体育会空手道部 | 白山キャンパス</p>
+      </div>
+
+      <ul class="hero-menu-list display-font">
+        <li><a href="#gallery">Activity <span class="jp-sub">活動記録</span></a></li>
+        <li><a href="#about">About <span class="jp-sub">部活紹介</span></a></li>
+        <li><a href="philosophy.html">Philosophy <span class="jp-sub">糸東流の理念</span></a></li>
+        <li><a href="#outline">Schedule <span class="jp-sub">練習日・概要</span></a></li>
+        <li><a href="#instructors">Instructors <span class="jp-sub">指導員紹介</span></a></li>
+        <li><a href="#faq">Q&amp;A <span class="jp-sub">よくある質問</span></a></li>
+        <li><a href="#news">News <span class="jp-sub">お知らせ・大会結果</span></a></li>
+        <li><a href="#contact">Contact <span class="jp-sub">見学・連絡先</span></a></li>
+      </ul>
+
+      <div class="hero-topics">
+        <div class="topics-label en-font">Topics</div>
+        <a href="#contact" class="topics-link">部員募集中‼ →</a>
+      </div>
+    </div>
+
+    <div class="hero-right-visual" id="heroVisualStage">
+      <div class="slide-frame is-active" data-color="#0f2350">
+        <img src="images/nibu.jpg" alt="スライド1">
+        <div class="slide-overlay-caption">
+          <h2>練習の成果!!</h2>
+          <p>ほとんどの部員が大学から空手を始めていますが、各種大会で大いに活躍しています。</p>
+        </div>
+      </div>
+
+      <div class="slide-frame" data-color="#8b1e24">
+        <img src="images/undoukai.jpg" alt="スライド2">
+        <div class="slide-overlay-caption">
+          <h2>最高の仲間と思い出が出来ます👯</h2>
+          <p>個性豊かな部員が多く在籍しています!!</p>
+        </div>
+      </div>
+
+      <div class="slide-frame" data-color="#b5892e">
+        <img src="images/rensyu1.jpg" alt="スライド3">
+        <div class="slide-overlay-caption">
+          <h2>切磋琢磨</h2>
+          <p>自主的な練習を怠らない!!</p>
+        </div>
+      </div>
+
+      <div class="slide-frame" data-color="#1c1c1e">
+        <img src="images/gassyuku-mayu.jpg" alt="スライド4">
+        <div class="slide-overlay-caption">
+          <h2>遊びも本気で👊</h2>
+          <p>イベント毎にレクリエーション等を行っています</p>
+        </div>
+      </div>
+
+      <div class="slide-dots" id="slideDots">
+        <button class="slide-dot is-active" type="button" aria-label="スライド1"></button>
+        <button class="slide-dot" type="button" aria-label="スライド2"></button>
+        <button class="slide-dot" type="button" aria-label="スライド3"></button>
+        <button class="slide-dot" type="button" aria-label="スライド4"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- メインコンテンツ -->
+  <main>
+    <!-- 【追加】PV MOVIE（プロモーション動画） -->
+    <section class="section-wrap" id="pv">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-big-title display-font">PV Movie</h2>
+          <p class="section-jp-note">プロモーション動画（ページ内でそのまま再生できます）</p>
+        </div>
+      </div>
+
+      <div class="pv-wrapper">
+        <div class="pv-video-box">
+          <iframe
+            src="https://www.youtube.com/embed/zrv_U2SNAGo?playsinline=1&rel=0"
+            title="東洋大学二部体育会空手道部 プロモーション動画"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <p class="pv-caption">※部員のプレーや円陣の様子をまとめたプロモーション動画です（現在は仮動画を掲載しています）。</p>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section-wrap" id="gallery">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-big-title display-font">Activity</h2>
+          <p class="section-jp-note">活動風景・大会結果（横にスクロールできます）</p>
+        </div>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab is-active" type="button" data-filter="all">All</button>
+          <button class="filter-tab" type="button" data-filter="practice">稽古風景</button>
+          <button class="filter-tab" type="button" data-filter="tournament">大会・行事</button>
+        </div>
+      </div>
+
+      <div class="horizontal-gallery" id="galleryTrack">
+        <article class="gallery-card" data-category="practice">
+          <div class="gallery-thumb">
+            <img src="images/rensyu2.jpg" alt="練習風景">
+          </div>
+          <span class="gallery-cat">PRACTICE</span>
+          <h3 class="gallery-title">メリハリをつけて取り組みます!!</h3>
+        </article>
+
+        <article class="gallery-card" data-category="tournament">
+          <div class="gallery-thumb">
+            <img src="images/misato.jpg" alt="三郷大会">
+          </div>
+          <span class="gallery-cat">TOURNAMENT</span>
+          <h3 class="gallery-title">未経験者、女性の方も結果を残せます!!</h3>
+        </article>
+
+        <article class="gallery-card" data-category="practice">
+          <div class="gallery-thumb">
+            <img src="images/goudou.jpg" alt="合同練習">
+          </div>
+          <span class="gallery-cat">PRACTICE</span>
+          <h3 class="gallery-title">小学生とインターナショナルの選手と合同練習しました</h3>
+        </article>
+
+        <article class="gallery-card" data-category="tournament">
+          <div class="gallery-thumb">
+            <img src="images/umi.jpg" alt="海">
+          </div>
+          <span class="gallery-cat">TRAINING CAMP</span>
+          <h3 class="gallery-title">合宿で九十九里を訪れました</h3>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT & OUTLINE -->
+    <section class="section-wrap" id="about">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-big-title display-font">About</h2>
+          <p class="section-jp-note">空手道部紹介・活動概要</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-catch" id="aboutCatch">
+          <br>
+          君子之拳<br>
+          
+        </div>
+        <div class="about-text">
+          <p>
+            東洋大学二部体育会空手道部は、学生の自主性・自発性を最も重んじ、<br>
+            空手を通じいかに大学生活を楽しく有意義なものにできるか？を重視しています！
+          </p>
+          <p>
+            見学・体験をご希望の方はご連絡いただくか、4号館B1F多目的ルームまでお越しください。
+          </p>
+          <dl class="outline-list" id="outline">
+            <div class="outline-row">
+              <dt>団体名</dt>
+              <dd>東洋大学二部体育会空手道部</dd>
+            </div>
+            <div class="outline-row">
+              <dt>流派・OB会</dt>
+              <dd>糸東流 ／ OBOG会「洋空会」<a href="philosophy.html" class="outline-inline-link">糸東流の理念について →</a></dd>
+            </div>
+            <div class="outline-row">
+              <dt>活動場所</dt>
+              <dd>東洋大学 白山キャンパス 4号館B1Fサブアリーナ</dd>
+            </div>
+            <div class="outline-row">
+              <dt>練習日・行事予定</dt>
+              <dd>
+                <strong>【通常稽古】</strong>毎週月・火・木・金 21:40~22:40<br><br>
+                <strong>【年間行事】</strong><br>
+                １月:鏡開き<br>
+                ３月:春期合宿（レクリエーション有）<br>
+                ４月:東京都糸東会大会 <br>
+                ５月:新入生歓迎会<br>
+                ５月:都民大会団体(文京区代表) <br>
+                ６月:都民大会個人(国民体育大会予選) <br>
+                ６月:全日本二部学生空手道選手権大会個人戦 <br>
+                ８月:夏期合宿・昇級昇段審査 <br>
+                ８月:糸東会全国大会 <br>
+                １０月:全日本二部学生空手道選手権大会団体戦 <br>
+                １１月:文京区民大会・糸東会関東大会<br>
+                １２月:納会 昇級昇段審査・稽古納め
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTORS（枠線なしのクリーンなレイアウト） -->
+    <section class="section-wrap" id="instructors" style="background: var(--bg-subtle);">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-big-title display-font">Instructors</h2>
+          <p class="section-jp-note">指導員紹介</p>
+        </div>
+      </div>
+
+      <div class="instructors-grid">
+        <article class="instructor-card">
+          <div class="instructor-photo">
+            <span>指導員写真枠（任意）</span>
+          </div>
+          <span class="instructor-role">役職名:師範</span>
+          <h3 class="instructor-name">北原 三造</h3>
+          <p class="instructor-meta">全日本空手道連盟 公認5段 錬士<br>
+            三級資格審査員<br>
+            全日本空手道連盟糸東会 六段、錬士<br>
+            師範<br>
+            三級資格審査員A<br>
+            日本スポーツ協会 コーチ3<br>
+            全国組手審判員<br>
+            地区形審判員<br>
+            一般社団法人 全日本空手道連盟糸東会 理事長<br>
+            文京区空手道連盟 会長<br>
+          </p>
+          <p class="instructor-desc">
+          
+          </p>
+        </article>
+
+        <article class="instructor-card">
+          <div class="instructor-photo">
+            <span>指導員写真枠（任意）</span>
+          </div>
+          <span class="instructor-role">役職名:監督</span>
+          <h3 class="instructor-name">篠田 善雄</h3>
+          <p class="instructor-meta">
+            全日本空手道連盟 公認六段<br>
+            全日本空手道連盟糸東会 五段、師範<br>
+            日本スポーツ協会 コーチ3<br>
+            全国組手審判員<br>
+            地区形審判員<br>
+            東京都糸東会理事長<br>
+            柔道整復師<br><br>⁡<br>⁡⁡
+          </p>
+          <p class="instructor-desc">
+            
+          </p>
+        </article>
+
+        <article class="instructor-card">
+          <div class="instructor-photo">
+            <span>指導員写真枠（任意）</span>
+          </div>
+          <span class="instructor-role">役職名:コーチ</span>
+          <h3 class="instructor-name">髙井 正頼</h3>
+          <p class="instructor-meta">
+            全日本空手道連盟 公認六段<br>
+            全日本空手道連盟糸東会 五段、師範<br>
+            日本スポーツ協会 コーチ3<br>
+            全国組手審判員<br>
+            地区形審判員<br>
+            上級救命技能認定修了者<br><br>⁡<br>⁡<br>⁡
+          </p>
+          <p class="instructor-desc">
+            
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Q&A（よくある質問） -->
+    <section class="section-wrap" id="faq">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-big-title display-font">Q&amp;A</h2>
+          <p class="section-jp-note">よくある質問</p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span class="faq-q-wrap">
+              <span class="faq-q-mark">Q.</span>
+              <span>赤羽台キャンパスや他キャンパスの学生でも通えますか？</span>
+            </span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer-wrap">
+            <div class="faq-answer-inner">
+              <p class="faq-answer-text">
+                はい、通えます！情報連携学部（赤羽台キャンパス）をはじめ、他キャンパスに所属する学生も歓迎しています。授業が終わってから白山キャンパスの道場（4号館B1F多目的ルーム）へ移動して参加でき、時間割に合わせた遅れての合流や参加曜日の調整も可能です。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span class="faq-q-wrap">
+              <span class="faq-q-mark">Q.</span>
+              <span>「二部体育会」とありますが、昼間部（一部）の学生も入部できますか？</span>
+            </span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer-wrap">
+            <div class="faq-answer-inner">
+              <p class="faq-answer-text">
+                もちろん入部できます！名称に「二部」とついていますが、一部（昼間部）・二部（イブニングコース）問わず全学部・全学年の学生が所属可能です。授業時間帯の異なる仲間と交流できるのも魅力のひとつです。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span class="faq-q-wrap">
+              <span class="faq-q-mark">Q.</span>
+              <span>空手未経験・初心者でも大丈夫ですか？</span>
+            </span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer-wrap">
+            <div class="faq-answer-inner">
+              <p class="faq-answer-text">
+                大歓迎です！大学から空手を始めた部員も在籍しています。最初は基本の立ち方・突き・蹴りから先輩や指導員が段階的に丁寧に指導するため、運動経験が少ない方や武道が初めての方でも無理なく始められます。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span class="faq-q-wrap">
+              <span class="faq-q-mark">Q.</span>
+              <span>授業やアルバイトとの両立はできますか？</span>
+            </span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer-wrap">
+            <div class="faq-answer-inner">
+              <p class="faq-answer-text">
+                可能です。テスト期間前のオフ期間や、アルバイト・ゼミ活動と両立できるようスケジュールを組んでいます。学業や私生活とメリハリをつけながら打ち込める環境です。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span class="faq-q-wrap">
+              <span class="faq-q-mark">Q.</span>
+              <span>見学や体験に行くとき、何を持っていけばいいですか？</span>
+            </span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer-wrap">
+            <div class="faq-answer-inner">
+              <p class="faq-answer-text">
+                運動できる服装（Tシャツ・ジャージ等）と飲み物、タオルがあれば大丈夫です！道着を持っていなくても体験できます。まずは道場の雰囲気を見るだけの「見学のみ」も大歓迎ですので、私服のまま気軽にお越しください。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span class="faq-q-wrap">
+              <span class="faq-q-mark">Q.</span>
+              <span>マネージャーも募集していますか？</span>
+            </span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer-wrap">
+            <div class="faq-answer-inner">
+              <p class="faq-answer-text">
+                はい、選手・マネージャーともに募集中です！練習のサポートや大会での記録、Instagram・Xでの広報活動など、チームを支える大切な役割として活躍できます。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 【追加】NEWS & TOPICS（大会結果・お知らせ・トピックス／最大4件表示） -->
+    <section class="section-wrap" id="news">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-big-title display-font">News</h2>
+          <p class="section-jp-note">大会結果・お知らせ・トピックス</p>
+        </div>
+      </div>
+
+      <div class="news-home-list" id="homeNewsList">
+        <a href="news.html#news-01" class="news-home-row">
+          <span class="news-home-date en-font">2026.11.21</span>
+          <span class="news-home-badge">大会結果</span>
+          <span class="news-home-title">【大会結果】東洋大学杯 全日本二部空手道選手権大会 団体戦・新人戦</span>
+          <span class="news-home-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="news.html#news-02" class="news-home-row">
+          <span class="news-home-date en-font">2026.11.8</span>
+          <span class="news-home-badge">大会結果</span>
+          <span class="news-home-title">【大会結果】糸東会関東大会</span>
+          <span class="news-home-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="news.html#news-03" class="news-home-row">
+          <span class="news-home-date en-font">2026.10.30</span>
+          <span class="news-home-badge">トピックス</span>
+          <span class="news-home-title">【トピックス】文濤会さんへ稽古に参加させていただきました！</span>
+          <span class="news-home-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="news.html#news-04" class="news-home-row">
+          <span class="news-home-date en-font">2026.10.4</span>
+          <span class="news-home-badge">大会結果</span>
+          <span class="news-home-title">【大会結果】三郷市空手道選手権大会</span>
+          <span class="news-home-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="news-home-more">
+        <a href="news.html" class="news-home-more-btn">過去のお知らせ・大会結果一覧を見る ↗</a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section-wrap" id="contact" style="border-bottom:none;">
+      <div class="contact-banner" id="contactBanner">
+        <div>
+          <h2>空手道を通じて楽しく有意義な大学生活を過ごしてみませんか？</h2>
+          <p>一部生、二部生、留学生、一切問わず随時部員・マネージャー募集中です。</p>
+        </div>
+        <div class="contact-btn-row">
+          <a href="https://www.instagram.com/toyo2karatedo/" target="_blank" rel="noopener" class="btn-light">Instagram (@toyo2karatedo) →</a>
+          <a href="https://twitter.com/toyo2karatedo" target="_blank" rel="noopener" class="btn-light">X (@toyo2karatedo) →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>TOYO UNIVERSITY KARATE CLUB</span>
+    <span>&copy; 東洋大学二部体育会空手道部 All Rights Reserved.</span>
+    <span class="footer-credit">Site Design &amp; Development by [あなたの名前 / ハンドルネーム]</span>
+  </footer>
+
+  <!-- スマホ下部追従CTAバー -->
+  <div class="mobile-sticky-cta" id="mobileStickyCta">
+    <a href="https://www.instagram.com/toyo2karatedo/" target="_blank" rel="noopener">Instagramで見学相談</a>
+    <a href="#outline">道場アクセス・概要</a>
+  </div>
+
+  <script>
+    // 1. ローディングアニメーション
+    window.addEventListener('DOMContentLoaded', () => {
+      const loader = document.getElementById('loaderScreen');
+      const countEl = document.getElementById('loaderCount');
+      let count = 0;
+
+      const timer = setInterval(() => {
+        count += Math.floor(Math.random() * 22) + 14;
+        if (count >= 100) {
+          count = 100;
+          countEl.textContent = count;
+          clearInterval(timer);
+          setTimeout(() => loader.classList.add('is-done'), 200);
+        } else {
+          countEl.textContent = count;
+        }
+      }, 40);
+    });
+
+    // 2. スマホハンバーガーメニュー
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isOpen = forceClose ? false : mobileMenuBtn.getAttribute('aria-expanded') !== 'true';
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      mobileNavOverlay.setAttribute('aria-hidden', String(!isOpen));
+      mobileNavOverlay.classList.toggle('is-open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    mobileNavOverlay.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    // 3. 左右連動カラースライドショー（スワイプ操作対応）
+    const slides = document.querySelectorAll('.slide-frame');
+    const dots = document.querySelectorAll('.slide-dot');
+    const visualStage = document.getElementById('heroVisualStage');
+    let currentIndex = 0;
+    let slideInterval;
+
+    function goToSlide(nextIndex) {
+      if (nextIndex === currentIndex) return;
+
+      slides.forEach((s, i) => {
+        s.classList.remove('is-active', 'is-prev');
+        if (i === currentIndex) s.classList.add('is-prev');
+        if (i === nextIndex) s.classList.add('is-active');
+      });
+
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === nextIndex));
+
+      const newColor = slides[nextIndex].getAttribute('data-color');
+      document.documentElement.style.setProperty('--theme-color', newColor);
+
+      currentIndex = nextIndex;
+    }
+
+    function startAutoSlide() {
+      slideInterval = setInterval(() => {
+        goToSlide((currentIndex + 1) % slides.length);
+      }, 4500);
+    }
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        clearInterval(slideInterval);
+        goToSlide(idx);
+        startAutoSlide();
+      });
+    });
+
+    // スマホ指スワイプ検知
+    let touchStartX = 0;
+    visualStage.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    visualStage.addEventListener('touchend', e => {
+      const diffX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diffX) > 45) {
+        clearInterval(slideInterval);
+        const next = diffX < 0
+          ? (currentIndex + 1) % slides.length
+          : (currentIndex - 1 + slides.length) % slides.length;
+        goToSlide(next);
+        startAutoSlide();
+      }
+    }, { passive: true });
+
+    startAutoSlide();
+
+    // 4. ギャラリー絞り込み
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const galleryCards = document.querySelectorAll('.gallery-card');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        const filter = tab.getAttribute('data-filter');
+        galleryCards.forEach(card => {
+          card.style.display = (filter === 'all' || card.getAttribute('data-category') === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // 5. Q&Aアコーディオン開閉
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+
+    // 6. 【追加】ホームページ側のお知らせ表示を最大4件までに自動制限
+    document.querySelectorAll('#homeNewsList .news-home-row').forEach((row, index) => {
+      if (index >= 4) {
+        row.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
