@@ -114,6 +114,7 @@
         font-weight: 900;
         font-size: 0.85rem;
         color: var(--theme-color);
+        transition: color 0.7s ease;
       }
       .mobile-back-btn {
         font-size: 0.8rem;
@@ -122,6 +123,7 @@
         padding: 8px 12px;
         border: 1px solid var(--theme-color);
         border-radius: 4px;
+        transition: color 0.7s ease, border-color 0.7s ease;
       }
     }
 
@@ -131,6 +133,7 @@
       background-color: var(--theme-color);
       color: #ffffff;
       padding: 72px 6vw 64px;
+      transition: background-color 0.7s ease;
     }
 
     .subpage-breadcrumb {
@@ -188,6 +191,7 @@
       padding-left: 20px;
       border-left: 4px solid var(--theme-color);
       margin-bottom: 36px;
+      transition: color 0.7s ease, border-color 0.7s ease;
     }
 
     /* ページ内目次ナビ */
@@ -199,6 +203,7 @@
       padding: 20px;
       background: var(--bg-subtle);
       border-left: 3px solid var(--theme-color);
+      transition: border-color 0.7s ease;
     }
 
     .toc-nav a {
@@ -246,6 +251,7 @@
       height: 10px;
       background-color: var(--theme-color);
       flex-shrink: 0;
+      transition: background-color 0.7s ease;
     }
 
     .philosophy-body p {
@@ -266,6 +272,7 @@
       background: var(--bg-subtle);
       padding: 20px 22px;
       border-top: 3px solid var(--theme-color);
+      transition: border-color 0.7s ease;
     }
 
     .term-card-title {
@@ -273,6 +280,7 @@
       font-weight: 900;
       color: var(--theme-color);
       margin-bottom: 8px;
+      transition: color 0.7s ease;
     }
 
     .term-card p {
@@ -293,6 +301,7 @@
       padding: 18px 22px;
       background: var(--bg-subtle);
       border-left: 3px solid var(--theme-color);
+      transition: border-color 0.7s ease;
     }
 
     .principle-item-title {
@@ -300,6 +309,7 @@
       font-weight: 900;
       color: var(--theme-color);
       margin-bottom: 6px;
+      transition: color 0.7s ease;
     }
 
     .principle-item p {
@@ -321,7 +331,7 @@
       color: #ffffff;
       font-size: 0.9rem;
       font-weight: 700;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: background-color 0.7s ease, opacity 0.25s ease, transform 0.25s ease;
     }
 
     .back-home-btn:hover {
@@ -369,6 +379,7 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         border-top: 1px solid rgba(255,255,255,0.25);
+        transition: background-color 0.7s ease;
       }
       .mobile-sticky-cta a {
         display: flex;
@@ -592,7 +603,7 @@
             </div>
             <div class="principle-item">
               <div class="principle-item-title">セイエンチン</div>
-              <p>那覇手の系統の形であり、接近戦法が多く組み合わされ、蹴り技がなく重厚な動きに特徴があります。演武線は左右対をなし、同一の動作が多く、呼吸と動作の緩急が一致しています。</p>
+              <p>那覇手の系統の形であり、接近戦法が多く組み合わされ、蹴り技がなく重厚な動きに特徴がある。演武線は左右対をなし、同一の動作が多く、呼吸と動作の緩急が一致しています。</p>
             </div>
             <div class="principle-item">
               <div class="principle-item-title">松村ローハイ</div>
@@ -624,5 +635,15 @@
     <a href="index.html#outline">道場アクセス・概要</a>
   </div>
 
+  <script>
+    // メインページと同一の4色・4.5秒間隔カラーローテーション
+    const themeColors = ['#0f2350', '#8b1e24', '#b5892e', '#1c1c1e'];
+    let colorIndex = 0;
+
+    setInterval(() => {
+      colorIndex = (colorIndex + 1) % themeColors.length;
+      document.documentElement.style.setProperty('--theme-color', themeColors[colorIndex]);
+    }, 4500);
+  </script>
 </body>
 </html>
