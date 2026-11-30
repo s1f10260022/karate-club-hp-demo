@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>糸東流の理念・教え | 東洋大学二部体育会空手道部</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@700&family=Syne:wght@800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --theme-color: #0f2350; /* 鉄紺 */
+      --ink-dark: #141416;
+      --ink-muted: #686870;
+      --bg-light: #ffffff;
+      --bg-subtle: #f6f6f8;
+      --border-light: #e4e4e9;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--ink-dark);
+      background-color: var(--bg-light);
+      line-height: 1.85;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 60px;
+    }
+
+    @media (min-width: 861px) {
+      body { padding-bottom: 0; }
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .display-font {
+      font-family: 'Syne', 'Oswald', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .en-font {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* PC左端レール */
+    .side-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 46px;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid var(--border-light);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+    }
+
+    .side-rail-top {
+      writing-mode: vertical-rl;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+    }
+
+    .side-rail-menu {
+      writing-mode: vertical-rl;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+
+    /* スマホ専用ヘッダー */
+    .mobile-header {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .side-rail { display: none; }
+      .mobile-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 58px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-light);
+        z-index: 1100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+      }
+      .mobile-logo {
+        font-weight: 900;
+        font-size: 0.85rem;
+        color: var(--theme-color);
+      }
+      .mobile-back-btn {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--theme-color);
+        padding: 8px 12px;
+        border: 1px solid var(--theme-color);
+        border-radius: 4px;
+      }
+    }
+
+    /* ページヘッダー */
+    .subpage-hero {
+      margin-left: 46px;
+      background-color: var(--theme-color);
+      color: #ffffff;
+      padding: 72px 6vw 64px;
+    }
+
+    .subpage-breadcrumb {
+      font-size: 0.8rem;
+      opacity: 0.85;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .subpage-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .subpage-title {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .subpage-subtitle {
+      font-size: 0.95rem;
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    @media (max-width: 860px) {
+      .subpage-hero {
+        margin-left: 0;
+        padding: 96px 6vw 48px;
+      }
+    }
+
+    /* メインコンテンツ */
+    main {
+      margin-left: 46px;
+    }
+
+    @media (max-width: 860px) {
+      main { margin-left: 0; }
+    }
+
+    .philosophy-section {
+      padding: 72px 6vw 96px;
+      max-width: 1040px;
+    }
+
+    .philosophy-lead {
+      font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+      font-weight: 900;
+      color: var(--theme-color);
+      line-height: 1.65;
+      padding-left: 20px;
+      border-left: 4px solid var(--theme-color);
+      margin-bottom: 36px;
+    }
+
+    /* ページ内目次ナビ */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 56px;
+      padding: 20px;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--theme-color);
+    }
+
+    .toc-nav a {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      color: var(--ink-dark);
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .toc-nav a:hover {
+      background: var(--theme-color);
+      color: #ffffff;
+      border-color: var(--theme-color);
+    }
+
+    /* 各ブロック */
+    .philosophy-block {
+      margin-bottom: 64px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .philosophy-block:last-of-type {
+      border-bottom: none;
+      margin-bottom: 32px;
+    }
+
+    .philosophy-heading {
+      font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+      font-weight: 900;
+      color: var(--ink-dark);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .philosophy-heading::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: var(--theme-color);
+      flex-shrink: 0;
+    }
+
+    .philosophy-body p {
+      font-size: 0.98rem;
+      color: #27272a;
+      margin-bottom: 16px;
+    }
+
+    /* 定義リスト・カードグリッド */
+    .term-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .term-card {
+      background: var(--bg-subtle);
+      padding: 20px 22px;
+      border-top: 3px solid var(--theme-color);
+    }
+
+    .term-card-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--theme-color);
+      margin-bottom: 8px;
+    }
+
+    .term-card p {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      margin-bottom: 0;
+      color: #3f3f46;
+    }
+
+    .principle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .principle-item {
+      padding: 18px 22px;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--theme-color);
+    }
+
+    .principle-item-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--theme-color);
+      margin-bottom: 6px;
+    }
+
+    .principle-item p {
+      font-size: 0.93rem;
+      margin-bottom: 0;
+      color: #3f3f46;
+    }
+
+    .back-home-wrap {
+      margin-top: 24px;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      background-color: var(--theme-color);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .back-home-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      margin-left: 46px;
+      padding: 36px 6vw;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-credit {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 860px) {
+      footer { margin-left: 0; }
+    }
+
+    .mobile-sticky-cta {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .mobile-sticky-cta {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        background: var(--theme-color);
+        color: #ffffff;
+        z-index: 1040;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-top: 1px solid rgba(255,255,255,0.25);
+      }
+      .mobile-sticky-cta a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+      .mobile-sticky-cta a:first-child {
+        border-right: 1px solid rgba(255,255,255,0.25);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PC左サイドレール -->
+  <aside class="side-rail">
+    <span class="side-rail-top en-font">TOYO UNIV. KARATE CLUB</span>
+    <a href="index.html" class="side-rail-menu en-font">HOME</a>
+  </aside>
+
+  <!-- スマホ専用ヘッダー -->
+  <header class="mobile-header">
+    <a href="index.html" class="mobile-logo">東洋大学二部体育会空手道部</a>
+    <a href="index.html" class="mobile-back-btn">← トップへ戻る</a>
+  </header>
+
+  <!-- ページヘッダー -->
+  <header class="subpage-hero">
+    <nav class="subpage-breadcrumb" aria-label="パンくずリスト">
+      <a href="index.html">TOP</a>
+      <span>/</span>
+      <span>糸東流の理念・教え</span>
+    </nav>
+    <h1 class="subpage-title display-font">Philosophy</h1>
+    <p class="subpage-subtitle">糸東流空手道の理念・教え</p>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main>
+    <section class="philosophy-section">
+      <p class="philosophy-lead">
+        君子之拳 ― 武育・気育・体育を一体とした独自の空手道
+      </p>
+
+      <!-- ページ内ナビゲーション -->
+      <nav class="toc-nav" aria-label="目次">
+        <a href="#origin">糸東流の由来と歴史</a>
+        <a href="#defense">受けの5原則</a>
+        <a href="#spirit">精神・機先・武道の要諦</a>
+        <a href="#movement">体捌き・呼吸・間合</a>
+        <a href="#kata">形の系統と特徴</a>
+      </nav>
+
+      <!-- 1. 糸東流の由来と歴史 -->
+      <article class="philosophy-block" id="origin">
+        <h2 class="philosophy-heading">糸東流の由来と四大流派</h2>
+        <div class="philosophy-body">
+          <p>
+            開祖・摩文仁賢和（まぶに けんわ）師は、首里手の糸洲安恒（いとす あんこう）師に師事し、次いで那覇手の東恩納寛量（ひがおんな かんりょう）師に師事しました。さらに松村派・新垣派など古流の技を修得し、両恩師の頭文字である「糸」と「東」をとって「糸東流」と称しました。単なる両系統の混合ではなく、<strong>武育・気育・体育を一体とした独自の空手道</strong>です。
+          </p>
+
+          <div class="term-grid">
+            <div class="term-card">
+              <div class="term-card-title">空手道四大流派と開祖</div>
+              <p>
+                <strong>糸東流</strong>：摩文仁 賢和<br>
+                <strong>剛柔流</strong>：宮城 長順<br>
+                <strong>松涛館流</strong>：船越 義珍<br>
+                <strong>和道流</strong>：大塚 博紀
+              </p>
+            </div>
+            <div class="term-card">
+              <div class="term-card-title">首里手と那覇手の特徴</div>
+              <p>
+                <strong>首里手</strong>：各動作の合理性・敏捷さを主に形によって養い、体力鍛錬は形以外で行います。<br>
+                <strong>那覇手</strong>：形によって体力鍛錬を行い、動作の合理性・敏捷さは個々の練習で鍛錬します。<br>
+                首里手は機敏、那覇手は重厚に見えますが、究極的には同じ境地を目指します。
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 受けの5原則 -->
+      <article class="philosophy-block" id="defense">
+        <h2 class="philosophy-heading">受けの5原則（落花・流水・屈伸・転位・反撃）</h2>
+        <div class="philosophy-body">
+          <p>
+            糸東流では、相手の攻撃に対する防御の理合いを「受けの5原則」として体系化しています。
+          </p>
+          <div class="principle-list">
+            <div class="principle-item">
+              <div class="principle-item-title">1. 落花（らっか）</div>
+              <p>咲き落ちた花を大地がかわすことなくそのままの位置でがっしりと受け止めるように、相手の攻撃をその場で力強くがっちりと受け止める受け方です。</p>
+            </div>
+            <div class="principle-item">
+              <div class="principle-item-title">2. 流水（りゅうすい）</div>
+              <p>流れる水のごとく相手の攻撃に決して逆らわず、相手の力をその方向へ流し去る受け方です（例：入り身をして猫足立ちで下段の手刀受けなど）。</p>
+            </div>
+            <div class="principle-item">
+              <div class="principle-item-title">3. 屈伸（くっしん）</div>
+              <p>体を屈し、あるいは伸ばすことで相手との間合いを調整して受け・反撃を行います（例：平安二段の前屈立ち下段払いから前足を引き、基立ち上段打ち下ろしへつなぐ受け即攻撃）。</p>
+            </div>
+            <div class="principle-item">
+              <div class="principle-item-title">4. 転位（てんい）</div>
+              <p>自らの体の位置を変えることで相手の攻撃目標をずらして防御します。相手の間合いを見切り、顔の向きを曲げたり腰を低くしたりして攻撃をかわします。</p>
+            </div>
+            <div class="principle-item">
+              <div class="principle-item-title">5. 反撃（はんげき）</div>
+              <p>体を引いて防御するのではなく、相手の攻撃に合わせて反撃することで同時に防御を成立させる「受け即攻撃」です（例：バッサイダイの突き受け・山突き）。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 精神・機先・武道の要諦 -->
+      <article class="philosophy-block" id="spirit">
+        <h2 class="philosophy-heading">精神・機先・武道の要諦</h2>
+        <div class="philosophy-body">
+          <div class="term-grid">
+            <div class="term-card">
+              <div class="term-card-title">武道の4要素（一眼・二足・三胆・四力）</div>
+              <p>
+                <strong>一眼</strong>：相手の目に着眼し心の動きを探りつつ、全体の動静を包み込むように見ること。<br>
+                <strong>二足</strong>：重心を安定させ、地面から離れすぎず軽快な足捌きを心がけること。<br>
+                <strong>三胆</strong>：いかなる状況でも心の四戒を克服し、冷静に判断する精神力。<br>
+                <strong>四力</strong>：無駄な力を抜き、研究された持久力・瞬発力などの筋力を発揮すること。
+              </p>
+            </div>
+            <div class="term-card">
+              <div class="term-card-title">機先（3つの先）</div>
+              <p>
+                「先んずれば人を制し、遅れれば人に制せられる」のごとく、常に攻勢を保つことです。<br>
+                <strong>1. 先の先</strong>：相手より先に技をかける。<br>
+                <strong>2. 対の先</strong>：相手の技に対し、こちらも同時に技をかける（カウンター）。<br>
+                <strong>3. 後の先</strong>：相手の技を受けはずしてから技をかける。
+              </p>
+            </div>
+            <div class="term-card">
+              <div class="term-card-title">心の4戒（心の4病）</div>
+              <p>
+                修行や試合において心を乱し、本来の実力を妨げる4つの戒めです。<br>
+                <strong>1. 驚き ／ 2. 懼（おそ）れ ／ 3. 疑い ／ 4. 惑う</strong>
+              </p>
+            </div>
+            <div class="term-card">
+              <div class="term-card-title">拳の3殺法</div>
+              <p>
+                相手の攻撃を無力化するための3つの要諦です。<br>
+                <strong>1. 拳を殺す ／ 2. 業（わざ）を殺す ／ 3. 気を殺す</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. 体捌き・呼吸・間合 -->
+      <article class="philosophy-block" id="movement">
+        <h2 class="philosophy-heading">体捌き・呼吸法・間合の基本</h2>
+        <div class="philosophy-body">
+          <div class="term-grid">
+            <div class="term-card">
+              <div class="term-card-title">転身八方・転歩五足と演武線</div>
+              <p>
+                <strong>転身八方</strong>：前後左右斜めの8方向を意味する体捌きの基本。<br>
+                <strong>転歩五足</strong>：出足・引足・寄足・飛足・廻り足の5つからなる運足の基本。<br>
+                <strong>演武線</strong>：演武方向を示す線であり、転身八方と転歩五足を正確に行うことで正しい演武線を描きます。
+              </p>
+            </div>
+            <div class="term-card">
+              <div class="term-card-title">呼吸法（5種10系）</div>
+              <p>
+                呼気・吸気・耐気があり、以下の5種類を組み合わせた「5種10系」を用います。<br>
+                <strong>1. 長呑・長吐 ／ 2. 長呑・短吐 ／ 3. 短呑・長吐 ／ 4. 短呑・短吐 ／ 5. 波形・呑吐</strong>
+              </p>
+            </div>
+            <div class="term-card">
+              <div class="term-card-title">間合の基本</div>
+              <p>
+                物的な間合として、<strong>A. 近間の間合 ／ B. 遠間の間合 ／ C. 一拳一足の間合</strong> の3つを基本とします。
+              </p>
+            </div>
+            <div class="term-card">
+              <div class="term-card-title">形の3大要素と受けから始まる理由</div>
+              <p>
+                形の3大要素は<strong>「技法の変化・気息の呑吐・重心の移動」</strong>です。<br>
+                形がすべて「受け手」から始まるのは、『孫子』の「彼を知り己を知れば百戦危うからず」に基づき、まず相手を知り不敗の地を占めること、そして「受け手即ち攻撃（防御即ち攻撃）」という武道の理合いを表しているためです。
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. 形の系統と特徴 -->
+      <article class="philosophy-block" id="kata">
+        <h2 class="philosophy-heading">糸東流の形・系統と代表形の特徴</h2>
+        <div class="philosophy-body">
+          <p>
+            形には鍛錬用の<strong>「基本形」</strong>と、技法を主体にした<strong>「開手形」</strong>があります。入門で学ぶ「平安（ピンアン）」の形は、糸洲安恒師が古来から伝わる公相君大・小などの形の粋を取り、体育的に創案したものです。また、摩文仁賢和流祖自身も<strong>「明星・青柳・十六・松風」</strong>の形を創作しました。
+          </p>
+
+          <div class="term-grid" style="margin-bottom: 24px;">
+            <div class="term-card">
+              <div class="term-card-title">系統別の主な伝承形</div>
+              <p>
+                <strong>糸洲系</strong>：平安初段〜五段、ナイファンチン初段〜三段、ジッテ、バッサイ大・小、五十四歩（首里手最高峰）ほか（鎮衆、腕朶雲など）<br>
+                <strong>東恩納系</strong>：三戦、転掌、セイエンチン、十三、クルルンファ、壱百零八（スーパーリンペイ／那覇手最高峰）<br>
+                <strong>新垣派</strong>：二十四歩、ウンシュ、壮鎮<br>
+                <strong>松村派</strong>：バッサイ、ローハイ<br>
+                <strong>その他</strong>：（鶴法）白鳥・八歩連・二十八歩、（石嶺派）石嶺パッサイ、（松林流）北谷屋良公相君、（松茂良派）ワンカン・アーナン
+              </p>
+            </div>
+          </div>
+
+          <div class="principle-list">
+            <div class="principle-item">
+              <div class="principle-item-title">バッサイ大</div>
+              <p>首里手の系統の形であり、基本技が集約され、攻防技の動作が連続的に組み合わされています。軽快な動きの中に、技の切り返し、強弱の使い方、敏速な極め技等の流れが求められます。</p>
+            </div>
+            <div class="principle-item">
+              <div class="principle-item-title">セイエンチン</div>
+              <p>那覇手の系統の形であり、接近戦法が多く組み合わされ、蹴り技がなく重厚な動きに特徴があります。演武線は左右対をなし、同一の動作が多く、呼吸と動作の緩急が一致しています。</p>
+            </div>
+            <div class="principle-item">
+              <div class="principle-item-title">松村ローハイ</div>
+              <p>鷺足立ちによる蹴りのさばき、開手による中段・下段の流し受け、相手の突きを巻き込んでの投技等に特徴があります。連続する技をダイナミックかつスピーディーに演武することが要求されます。</p>
+            </div>
+            <div class="principle-item">
+              <div class="principle-item-title">ニーパイポ（二十八歩）</div>
+              <p>呉賢貴によって伝えられた中国拳法の流れを汲むものであり、身体の屈伸や円運動等による体捌き、受けからの肘固め、双手突き、一本拳の突き等の技法に特徴があります。攻防の技を敏捷に、緩急の動作をリズミカルに演武することが要求されます。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="back-home-wrap">
+        <a href="index.html" class="back-home-btn">← トップページへ戻る</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>TOYO UNIVERSITY KARATE CLUB</span>
+    <span>&copy; 東洋大学二部体育会空手道部 All Rights Reserved.</span>
+    <span class="footer-credit">Site Design &amp; Development by [あなたの名前 / ハンドルネーム]</span>
+  </footer>
+
+  <!-- スマホ下部追従CTAバー -->
+  <div class="mobile-sticky-cta">
+    <a href="https://www.instagram.com/toyo2karatedo/" target="_blank" rel="noopener">Instagramで見学相談</a>
+    <a href="index.html#outline">道場アクセス・概要</a>
+  </div>
+
+</body>
+</html>
