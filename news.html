@@ -412,5 +412,15 @@
       }
     });
   </script>
+  <script>
+    // メインページと同一の4色・4.5秒間隔カラーローテーション
+    const themeColors = ['#0f2350', '#8b1e24', '#b5892e', '#1c1c1e'];
+    let colorIndex = 0;
+
+    setInterval(() => {
+      colorIndex = (colorIndex + 1) % themeColors.length;
+      document.documentElement.style.setProperty('--theme-color', themeColors[colorIndex]);
+    }, 4500);
+  </script>
 </body>
 </html>
